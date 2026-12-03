@@ -61,9 +61,15 @@ import fails.
 ## Configure the model
 
 The agent talks to an OpenAI-compatible endpoint. Defaults point at a local
-development proxy; override them with environment variables. Copy
-`.env.example` for the names, then export them in your shell (the app reads the
-environment, not `.env`).
+development proxy; override them in a `.env` file or in the shell. Copy
+`.env.example` to `.env` and fill in the key:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+`.env` is gitignored. Variables already set in the shell win over the file, so
+you can also export them for one session:
 
 ```powershell
 $env:OPENAI_API_KEY="..."
@@ -79,7 +85,7 @@ are disabled because the tools read state written by earlier tools.
 Check the endpoint first:
 
 ```powershell
-python scripts/check_model.py
+python -m scripts.check_model
 ```
 
 ## Run
@@ -94,7 +100,7 @@ The CLI uses `ainvoke` because `search_products` is async.
 Reproduce the demo (needs the endpoint):
 
 ```powershell
-python scripts/demo.py --out demo/transcripts.md
+python -m scripts.demo --out demo/transcripts.md
 ```
 
 ## Eval
@@ -117,7 +123,7 @@ python -m pytest -q
 ## Verify the supplied catalog service
 
 ```powershell
-python scripts/verify_catalog.py
+python -m scripts.verify_catalog
 ```
 
 This prints PASS/FAIL against the documented contract. Several checks fail on
